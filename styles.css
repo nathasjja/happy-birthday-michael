@@ -1,0 +1,230 @@
+
+:root{
+  /* base palette */
+  --ink-900:#151515; --ink-600:#656565; --ink-300:#B2B2B2;
+  --rose-600:#C2442A; --rose-400:#D78472; --rose-200:#EBC1B9;
+  --moss-600:#4B5839; --moss-400:#88917C; --moss-200:#C4C8BE;
+  --sand-600:#C4A384; --sand-400:#D8C2AE; --sand-200:#ECE1D6;
+  --lemon-400:#FFFE94; --lemon-300:#FFFEB8; --lemon-200:#FFFFDC;
+
+  /* theme tokens */
+  --bg:var(--ink-900);
+  --surface:var(--sand-200);
+  --surface-2:var(--sand-400);
+  --text:var(--ink-900);
+  --muted:var(--ink-600);
+  --brand:var(--rose-600);
+  --accent:var(--moss-600);
+  --chip:var(--lemon-400);
+  --radius:18px;
+  --border:1px solid color-mix(in srgb, var(--ink-900) 12%, var(--surface));
+  --shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+/*  Base  */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--surface); background:var(--bg);
+  font:16px/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  display:grid; grid-template-rows:auto 1fr; image-rendering:pixelated;
+}
+
+/* CRT vignette & scanlines */
+body::before, body::after{
+  content:""; position:fixed; inset:0; pointer-events:none;
+}
+body::before{background:radial-gradient(120% 120% at 50% 30%, transparent 55%, rgba(0,0,0,.45) 100%);} 
+body::after{background:repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);} 
+
+/*  Layout  */
+header{max-width:960px; margin:40px auto 16px; padding:24px; border:var(--border); border-radius:var(--radius);
+  background:linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface-2) 30%, white 70%));
+  color:var(--text); box-shadow:var(--shadow); position:relative}
+
+h1{margin:0 0 6px; font-size:clamp(24px,3.2vw,36px); color:var(--text);
+  text-shadow:0 1px 0 var(--lemon-300)}
+.tagline{margin:0 0 12px; color:var(--muted)}
+
+main{max-width:960px; margin:0 auto 80px; display:grid; gap:16px}
+
+/*  Controls  */
+.controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:var(--surface); border:var(--border);
+  border-radius:var(--radius); padding:14px; box-shadow:var(--shadow)}
+
+button{appearance:none; border:none; cursor:pointer; padding:10px 14px; border-radius:12px; font-weight:700;
+  transition:transform .08s ease, box-shadow .2s ease, background .2s ease, color .2s ease; outline-offset:2px}
+button:active{transform:translateY(1px)}
+
+#generate{background:var(--brand); color:white; box-shadow:0 6px 0 color-mix(in srgb, var(--brand) 65%, black 35%)}
+#generate:hover{filter:brightness(1.05)}
+
+#undo{background:color-mix(in srgb, var(--rose-200) 65%, white 35%); color:var(--text)}
+#export{background:var(--accent); color:#fff}
+#import{background:var(--moss-200); color:var(--text)}
+
+/* Sacrifice button stuff */
+#sacrifice{
+  background: var(--rose-600);
+  color:#fff;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--rose-600) 65%, black 35%);
+}
+#sacrifice[disabled]{
+  filter: grayscale(.2) opacity(.8);
+  cursor: not-allowed;
+}
+
+/* Fullscreen ritual overlay */
+#ritualOverlay{
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(80% 80% at 50% 40%, rgba(255,0,0,.10), rgba(0,0,0,.65));
+  z-index: 9999;
+}
+#ritualOverlay.hidden{ display: none !important; }
+
+.ritual-card{
+  background: var(--surface);
+  color: var(--text);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  max-width: 520px;
+  text-align:center;
+}
+
+/* Quick red flash on the whole page */
+@keyframes screenFlash {
+  0% { box-shadow: inset 0 0 0 9999px rgba(255,0,0,.0); }
+  30% { box-shadow: inset 0 0 0 9999px rgba(255,0,0,.22); }
+  100% { box-shadow: inset 0 0 0 9999px rgba(255,0,0,.0); }
+}
+.flash-effect{
+  animation: screenFlash 600ms ease;
+}
+
+/* respects reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .flash-effect{ animation: none; }
+}
+
+/*  Toggle (Memory Mode)  */
+/* Header container */
+header.header{
+  max-width: 960px;
+  margin: 40px auto 16px;
+  padding: 24px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface),
+              color-mix(in srgb, var(--surface-2) 30%, white 70%));
+  color: var(--text);
+  box-shadow: var(--shadow);
+
+  /* NEW: layout */
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Title block gets the flexible width */
+.header-left{
+  min-width: 0;            /* abt overflow */
+  max-width: 100%;
+}
+
+/* Keep long words from pushing  */
+h1{
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3.2vw, 36px);
+  color: var(--text);
+  text-shadow: 0 1px 0 var(--lemon-300);
+  word-break: break-word;  /* allow wrap if needed */
+}
+
+/* Tagline style unchanged */
+.tagline{ margin: 0 0 12px; color: var(--muted); }
+
+/* TOGGLE: no more absolute positioning */
+.toggle{
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  /* REMOVED: position:absolute; right/top */
+  position: static;
+  flex-shrink: 0;          /* don't let it shrink */
+}
+
+/* (existing toggle styles kept) */
+.toggle input{ position: absolute; opacity: 0; width: 0; height: 0; }
+.slider{
+  width: 48px; height: 28px; background: var(--ink-300);
+  border-radius: 999px; position: relative;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.15);
+}
+.slider::after{
+  content: ""; position: absolute; width: 22px; height: 22px;
+  left: 3px; top: 3px; background: var(--surface);
+  border-radius: 50%; box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+input:checked + .slider{ background: var(--accent); }
+input:checked + .slider::after{ left: 23px; }
+.label-text{ color: var(--muted); font-weight: 700; }
+
+/* MOBILE: stack and push toggle to the right edge */
+@media (max-width: 640px){
+  header.header{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toggle{
+    align-self: flex-end;  /* put it on the right */
+  }
+}
+
+
+/*  Cards & Sections  */
+.pinned, .log, .stats{background:var(--surface); border:var(--border); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+.pinned h2, .log h2, .stats h2{margin:0 0 10px; color:var(--text)}
+
+/* Pinned chip */
+#pinnedPreference{padding:14px; background:var(--chip); color:var(--ink-900); border-radius:12px; font-weight:800; display:flex; gap:10px; align-items:center}
+#pinnedPreference.empty{background:color-mix(in srgb, var(--lemon-200) 50%, white 50%); color:var(--muted)}
+
+/* Filters */
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px}
+.filter{background:var(--moss-200); color:var(--text); border:var(--border); padding:8px 12px; border-radius:999px}
+.filter.active{background:var(--accent); color:var(--lemon-200)}
+
+/* Log List */
+#preferenceList{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+.log-item{background:linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface-2) 20%, white 80%));
+  border:var(--border); border-radius:14px; padding:12px; display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center}
+.item-title{font-weight:800; color:var(--text)}
+.item-meta{font-size:12px; color:var(--muted)}
+.item-actions{display:flex; gap:8px}
+.btn-pin{background:var(--brand); color:#fff}
+.btn-remove{background:color-mix(in srgb, var(--ink-900) 10%, var(--rose-200))}
+
+/* Stats */
+#stats p{margin:.25rem 0; color:var(--text)}
+
+/*  Micro-interactions  */
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes slideInUp{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.new{animation:pulse .5s ease, slideInUp .3s ease}
+
+/* Focus and a11y */
+:focus-visible{outline:2px dashed var(--lemon-300); outline-offset:2px}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+}
+
+/*  Utility  */
+.hidden{display:none!important}
+
+/* Footer spacing for long pages */
+main{margin-bottom:120px}

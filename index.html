@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ever-Changing Preference Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-left">
+    <h1>The Ever-Changing Preference Oracle</h1>
+    <p class="tagline">An endearingly crafted log of evolving visions, spontaneous pivots, and the occasional “Wait, who changed that?” (Hint, it's usually you) - because great leadership means never standing still (and sometimes forgetting where we stood).</p>
+  </div>
+
+  <label class="toggle">
+    <input type="checkbox" id="memoryToggle">
+    <span class="slider"></span>
+    <span class="label-text">Michael Memory Mode</span>
+  </label>
+</header>
+
+  <main>
+  
+    <section class="controls">
+  <button id="generate">What's Today's Preference?</button>
+  <button id="undo">Undo</button>
+  <button id="export">Export JSON</button>
+  <input type="file" id="importFile" hidden>
+  <button id="import">Import JSON</button>
+  <button id="sacrifice" title="For when chaos strikes">⚡ Sacrifice Nathasjja</button>
+</section>
+
+    <section class="pinned" id="pinnedSection">
+      <h2> Current Truth</h2>
+      <div id="pinnedPreference">No preference pinned yet.</div>
+    </section>
+
+    <section class="log">
+      <h2>Preference Log</h2>
+      <div class="filters">
+        <button class="filter active" data-category="All">All</button>
+        <button class="filter" data-category="Process">Process</button>
+        <button class="filter" data-category="Tools">Tools</button>
+        <button class="filter" data-category="Meetings">Meetings</button>
+        <button class="filter" data-category="Comms">Comms</button>
+        <button class="filter" data-category="Snack">F&B</button>
+        <button class="filter" data-category="Other">Other</button>
+      </div>
+      <ul id="preferenceList"></ul>
+    </section>
+
+    <section class="stats" id="stats">
+      <h2>Stats</h2>
+      <p id="mostChanged">Most changed category: N/A</p>
+      <p id="lastChange">Last change: Never</p>
+      <p id="sacCount">Sacrifices performed: 0</p>
+
+    </section>
+  </main>
+
+  <audio id="sfx-pop" src="pop.mp3"></audio>
+  <audio id="sfx-boop" src="boop.mp3"></audio>
+  <audio id="sfx-chime" src="chime.mp3"></audio>
+  <audio id="sfx-thunder" src="thunder.mp3"></audio>
+
+  <!-- Ritual overlay -->
+<div id="ritualOverlay" class="hidden" aria-live="assertive" role="alert">
+  <div class="ritual-card">
+    <h3>🩸 Ritual Complete</h3>
+    <p>The Great Nathasjja has been offered to appease the Preference Gods. Peace restored… for now.</p>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
